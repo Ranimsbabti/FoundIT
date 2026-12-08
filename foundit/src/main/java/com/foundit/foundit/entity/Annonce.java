@@ -1,4 +1,5 @@
 package com.foundit.foundit.entity;
+import com.foundit.foundit.enums.Categorie;
 import com.foundit.foundit.enums.StatutAnnonce;
 import com.foundit.foundit.enums.TypeAnnonce;
 import jakarta.persistence.*;
@@ -43,8 +44,8 @@ public class Annonce {
     @JoinColumn(name="utilisateur_id",nullable=false)
     private Utilisateur utilisateur;
 
-    @ManyToOne
-    @JoinColumn(name="categorie_id",nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(name = "categorie", nullable = false, length = 32)
     private Categorie categorie;
 
     @OneToMany(mappedBy = "annonce",cascade=CascadeType.ALL,orphanRemoval = true)
