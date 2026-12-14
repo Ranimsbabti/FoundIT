@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 
 @Service
@@ -32,9 +31,11 @@ public class CorrespondanceService {
         this.scoreCalculator = scoreCalculator;
     }
 
+
+
     //Lorsqu'une nouvelle annonce est publié, on ajoute ses correspondances
     @Transactional
-    public List<Correspondance> ajouterNouvellesCorrespondances(Annonce annonce) {
+    public List<Correspondance> ajouterCorrespondances(Annonce annonce) {
         List<Correspondance> resultat = new ArrayList<>();
 
         if(annonce.getStatut()== StatutAnnonce.RESOLU){
@@ -59,9 +60,16 @@ public class CorrespondanceService {
                 perdue = a;
                 trouvee = annonce;
             }
-            if(correspondanceRepository.existsByAnnoncePerdueIdAndAnnonceTrouveeId(perdue.getId(), trouvee.getId())){
+
+            //Si Les deux annonces sont du même utilisateur
+            if (perdue.getUtilisateur().getId().equals(trouvee.getUtilisateur().getId())) {
                 continue;
             }
+            //Si la correspondance existe déja
+            if (correspondanceRepository.existsByAnnoncePerdueIdAndAnnonceTrouveeId(perdue.getId(), trouvee.getId())) {
+                continue;
+            }
+
             double score= scoreCalculator.calculer(perdue,trouvee);
             if (score >= seuil) {
                 Correspondance correspondance= new Correspondance(perdue, trouvee, score);
