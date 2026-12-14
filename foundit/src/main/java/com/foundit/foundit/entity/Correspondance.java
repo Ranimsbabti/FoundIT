@@ -33,4 +33,12 @@ public class Correspondance {
     {
         this.dateCalcul=LocalDateTime.now();
     }
+
+
+    public Correspondance(Annonce annoncePerdue, Annonce annonceTrouvee, double score) {
+        this.annoncePerdue= annoncePerdue;
+        this.annonceTrouvee= annonceTrouvee;
+        this.score= score;
+    }
+
 }
