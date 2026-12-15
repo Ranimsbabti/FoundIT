@@ -25,6 +25,7 @@ import java.util.List;
 public class AnnonceService {
 
     private final AnnonceRepository annonceRepository;
+    private final CorrespondanceService correspondanceService;
 
     // ---------- publication / gestion ----------
 
@@ -37,7 +38,7 @@ public class AnnonceService {
 
         Annonce saved = annonceRepository.save(annonce);
 
-        // a ajouter lehnee l'appel du calcul des correspondances 
+        correspondanceService.ajouterCorrespondances(saved);
 
         return AnnonceMapper.toResponse(saved);
     }
@@ -55,10 +56,7 @@ public class AnnonceService {
     public void supprimer(Long id, Utilisateur utilisateur) {
         Annonce annonce = trouverAnnonce(id);
         verifierDroits(annonce, utilisateur);
-
-        
-        //  eli bch yekhdem l correspondances wl signalement yajouti suppressiones des correspondances et signalements lies lel annonce
-        // sinon MySQL bloque la suppression (cle etrangere)
+        correspondanceService.supprimerCorrespondances(id);
         annonceRepository.delete(annonce);
     }
 
