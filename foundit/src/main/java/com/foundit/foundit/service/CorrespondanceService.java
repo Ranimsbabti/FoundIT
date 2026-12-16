@@ -1,9 +1,12 @@
 package com.foundit.foundit.service;
 
+import com.foundit.foundit.dto.CorrespondanceResponse;
 import com.foundit.foundit.entity.Annonce;
 import com.foundit.foundit.entity.Correspondance;
 import com.foundit.foundit.enums.StatutAnnonce;
 import com.foundit.foundit.enums.TypeAnnonce;
+import com.foundit.foundit.exception.AnnonceNotFoundException;
+import com.foundit.foundit.mapper.CorrespondanceMapper;
 import com.foundit.foundit.repository.AnnonceRepository;
 import com.foundit.foundit.repository.CorrespondanceRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -85,8 +88,16 @@ public class CorrespondanceService {
 
 
     @Transactional(readOnly = true)
-    public List<Correspondance> consulterCorrespondances(Long id){
-        return correspondanceRepository.findByAnnonceId(id);
+    public List<CorrespondanceResponse> consulterCorrespondances(Long id){
+        if(!annonceRepository.existsById(id)) {
+            throw new AnnonceNotFoundException(id);
+        }
+        List<Correspondance> correspondances=correspondanceRepository.findByAnnonceId(id);
+        List<CorrespondanceResponse> correspondanceResponses= new ArrayList<>();
+        for (Correspondance c:correspondances){
+            correspondanceResponses.add(CorrespondanceMapper.toResponse(c, id));
+        }
+        return correspondanceResponses;
     }
 
     @Transactional
