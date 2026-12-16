@@ -18,6 +18,8 @@ public class ScoreCalculator {
             "que","qui","j","ai","perdu","perdue","trouve","trouvee"
     );
 
+    private static final int FENETRE_JOURS = 15;
+
     //Normaliser les phrases et supprimer les mots vides
     public Set<String> motsTexte(String text) {
         if (text==null){
@@ -75,6 +77,7 @@ public class ScoreCalculator {
     }
 
     private double scoreDate(LocalDate datePerdu, LocalDate dateTrouvee){
+
         if (datePerdu == null || dateTrouvee == null)  {
             return 0;
         }
@@ -82,10 +85,10 @@ public class ScoreCalculator {
             return -1;
         }
         double ecartJours= ChronoUnit.DAYS.between(datePerdu, dateTrouvee);
-        if (ecartJours>=15){
+        if (ecartJours>=FENETRE_JOURS){
             return 0;
         }
-        return 1-ecartJours/15;
+        return 1-ecartJours/FENETRE_JOURS;
     }
 
     private double scoreTexte(String a, String b) {
