@@ -1,13 +1,18 @@
 package com.foundit.foundit.dto;
 
 import com.foundit.foundit.enums.RoleUtilisateur;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record InscriptionRequest(
-        String nom,
-        String prenom,
-        String email,
-        String motDePasse,
-        String faculte,
+        @NotBlank(message = "Le nom est obligatoire") String nom,
+        @NotBlank(message = "Le prenom est obligatoire") String prenom,
+        @NotBlank(message = "L'email est obligatoire") @Email(message = "Email invalide") String email,
+        @NotBlank(message = "Le mot de passe est obligatoire")
+        @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caracteres") String motDePasse,
+        @NotBlank(message = "La faculte est obligatoire") String faculte,
         String departement,
-        RoleUtilisateur role
+        @NotNull(message = "Le role est obligatoire") RoleUtilisateur role
 ) {}

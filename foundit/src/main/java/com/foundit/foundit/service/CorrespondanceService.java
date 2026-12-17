@@ -95,7 +95,12 @@ public class CorrespondanceService {
         List<Correspondance> correspondances=correspondanceRepository.findByAnnonceId(id);
         List<CorrespondanceResponse> correspondanceResponses= new ArrayList<>();
         for (Correspondance c:correspondances){
-            correspondanceResponses.add(CorrespondanceMapper.toResponse(c, id));
+            CorrespondanceResponse reponse = CorrespondanceMapper.toResponse(c, id);
+            // RG-07 : on ne propose pas une annonce deja resolue
+            if (reponse.getAutreAnnonce().getStatut() == StatutAnnonce.RESOLU) {
+                continue;
+            }
+            correspondanceResponses.add(reponse);
         }
         return correspondanceResponses;
     }

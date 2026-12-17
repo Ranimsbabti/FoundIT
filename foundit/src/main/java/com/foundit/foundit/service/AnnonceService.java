@@ -50,7 +50,14 @@ public class AnnonceService {
         verifierDroits(annonce, utilisateur);
 
         AnnonceMapper.remplirAnnonce(annonce, request);
-        return AnnonceMapper.toResponse(annonceRepository.save(annonce));
+        Annonce saved = annonceRepository.save(annonce);
+
+        // l'annonce a change (type, lieu, date...) : on recalcule ses correspondances
+        correspondanceService.supprimerCorrespondances(id);
+        if (saved.getStatut() == StatutAnnonce.ACTIVE) {
+            correspondanceService.ajouterCorrespondances(saved);
+        }
+        return AnnonceMapper.toResponse(saved);
     }
 
     @Transactional
@@ -68,10 +75,34 @@ public class AnnonceService {
         verifierDroits(annonce, utilisateur);
 
         annonce.setStatut(statut);
-        return AnnonceMapper.toResponse(annonceRepository.save(annonce));
+        Annonce saved = annonceRepository.save(annonce);
+
+        // si l'annonce redevient ACTIVE, on recalcule ses correspondances
+        // (si elle passe a RESOLU, elles sont masquees dans CorrespondanceService)
+        if (statut == StatutAnnonce.ACTIVE) {
+            correspondanceService.supprimerCorrespondances(id);
+            correspondanceService.ajouterCorrespondances(saved);
+        }
+        return AnnonceMapper.toResponse(saved);
     }
 
     // ----------  consultation (accessible sans connexion)----------
+
+    // filtres facultatifs et combinables (null = pas de filtre)
+    @Transactional(readOnly = true)
+    public List<AnnonceResponse> filtrer(TypeAnnonce type, StatutAnnonce statut,
+                                         Categorie categorie, String motCle) {
+        String q = (motCle == null || motCle.isBlank()) ? null : motCle.trim().toLowerCase();
+        return annonceRepository.findAllByOrderByDatePublicationDesc().stream()
+                .filter(a -> type == null || a.getType() == type)
+                .filter(a -> statut == null || a.getStatut() == statut)
+                .filter(a -> categorie == null || a.getCategorie() == categorie)
+                .filter(a -> q == null
+                        || a.getTitre().toLowerCase().contains(q)
+                        || a.getDescription().toLowerCase().contains(q))
+                .map(AnnonceMapper::toResponse)
+                .toList();
+    }
 
     @Transactional(readOnly = true)
     public List<AnnonceResponse> getAll() {

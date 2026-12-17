@@ -3,17 +3,15 @@ package com.foundit.foundit.service;
 import com.foundit.foundit.entity.Annonce;
 import com.foundit.foundit.enums.Categorie;
 import org.junit.jupiter.api.Test;
-import org.testng.AssertJUnit;
 
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.testng.AssertJUnit.assertEquals;
 
 /**
  * Tests unitaires du ScoreCalculator.
  * Poids : categorie 30, lieu 15, date 15, titre 25, description 15 = 100.
- * Fenetre de date : 14 jours.
+ * Fenetre de date : 15 jours.
  */
 class ScoreCalculatorTest {
 
@@ -46,7 +44,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
 
-        AssertJUnit.assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -55,7 +53,7 @@ class ScoreCalculatorTest {
         Annonce trouvee = annonce(CATEGORIE_B, "Clé USB rouge", "Clé USB Kingston 32 Go",
                 "Amphi A", JOUR_PERTE.plusDays(30));
 
-        AssertJUnit.assertEquals(0.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(0.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -63,7 +61,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE.minusDays(3));
 
-        AssertJUnit.assertEquals(0.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(0.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -71,7 +69,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, "Bibliothèque", JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, "biblio", JOUR_PERTE);
 
-        AssertJUnit.assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -79,7 +77,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, "devant la buvette", JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, "buvette", JOUR_PERTE);
 
-        AssertJUnit.assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(100.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -88,7 +86,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE.plusDays(7));
 
-        assertEquals(93.0, calculateur.calculer(perdue, trouvee), String.valueOf(DELTA));
+        assertEquals(93.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -97,7 +95,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE.plusDays(20));
 
-        AssertJUnit.assertEquals(85.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(85.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -105,7 +103,7 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_B, TITRE, DESCRIPTION, LIEU, JOUR_PERTE);
 
-        AssertJUnit.assertEquals(70.0, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(70.0, calculateur.calculer(perdue, trouvee), DELTA);
     }
 
     @Test
@@ -114,6 +112,6 @@ class ScoreCalculatorTest {
         Annonce perdue = annonce(CATEGORIE_A, "Clé USB noire", DESCRIPTION, LIEU, JOUR_PERTE);
         Annonce trouvee = annonce(CATEGORIE_A, "Clé USB", DESCRIPTION, LIEU, JOUR_PERTE);
 
-        AssertJUnit.assertEquals(75.0 + 25.0 * 2 / 3, calculateur.calculer(perdue, trouvee), DELTA);
+        assertEquals(75.0 + 25.0 * 2 / 3, calculateur.calculer(perdue, trouvee), DELTA);
     }
 }
