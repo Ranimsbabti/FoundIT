@@ -15,6 +15,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(Map.of("message",ex.getMessage()));
     }
 
+    @ExceptionHandler({SignalementNotFoundException.class, UtilisateurNotFoundException.class})
+    public ResponseEntity<Map<String,String>> handleNotFound(RuntimeException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", ex.getMessage()));
+    }
+
+    @ExceptionHandler(ActionNonAutoriseeException.class)
+    public ResponseEntity<Map<String,String>> handleActionNonAutorisee(ActionNonAutoriseeException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("message", ex.getMessage()));
+    }
+
     @ExceptionHandler(AnnonceNotFoundException.class)
     public ResponseEntity<Map<String,String>> handleAnnonceNotFound(AnnonceNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", ex.getMessage()));

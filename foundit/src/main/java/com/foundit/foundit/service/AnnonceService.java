@@ -26,6 +26,7 @@ public class AnnonceService {
 
     private final AnnonceRepository annonceRepository;
     private final CorrespondanceService correspondanceService;
+    private final com.foundit.foundit.repository.SignalementRepository signalementRepository;
 
     // ---------- publication / gestion ----------
 
@@ -56,6 +57,7 @@ public class AnnonceService {
     public void supprimer(Long id, Utilisateur utilisateur) {
         Annonce annonce = trouverAnnonce(id);
         verifierDroits(annonce, utilisateur);
+        signalementRepository.deleteByAnnonceId(id);
         correspondanceService.supprimerCorrespondances(id);
         annonceRepository.delete(annonce);
     }
