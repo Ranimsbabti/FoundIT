@@ -5,6 +5,7 @@ import com.foundit.foundit.dto.UtilisateurResponse;
 import com.foundit.foundit.entity.Utilisateur;
 import com.foundit.foundit.enums.RoleUtilisateur;
 import com.foundit.foundit.service.UtilisateurService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,9 +19,9 @@ public class AuthController {
     private final UtilisateurService utilisateurService;
 
     @PostMapping("/register")
-    public ResponseEntity<UtilisateurResponse> register(@RequestBody InscriptionRequest request) {
+    public ResponseEntity<UtilisateurResponse> register(@Valid @RequestBody InscriptionRequest request) {
 
-        if (request.role()==null || request.role()==RoleUtilisateur.ADMIN) {
+        if (request.role()==null || request.role()==RoleUtilisateur.ADMIN || request.role()==RoleUtilisateur.VISITEUR) {
             throw new IllegalArgumentException("Rôle invalide");
         }
 

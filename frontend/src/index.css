@@ -1,0 +1,931 @@
+/*
+  Theme "bureau des objets trouves" :
+  - fond gris acier (comme un casier)
+  - les annonces sont des etiquettes cartonnees avec un oeillet
+  - PERDU = tampon encre rouge, TROUVE = tampon encre bleue
+*/
+
+:root {
+  --fond: #dce1e5;
+  --encre: #1d2733;
+  --papier: #fdfdfc;
+  --manila: #e9cf96;
+  --manila-fonce: #c9a85f;
+  --rouge: #b8322a;
+  --bleu: #33449e;
+  --texte-doux: #5b6672;
+  --trait: #c3cad1;
+
+  --titre: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --corps: 'Barlow', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--corps);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+h1, h2, h3 {
+  font-family: var(--titre);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 40px; }
+h2 { font-size: 26px; }
+h3 { font-size: 20px; }
+
+a {
+  color: var(--bleu);
+}
+
+:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main.container {
+  padding-top: 32px;
+  padding-bottom: 60px;
+  min-height: 80vh;
+}
+
+.discret, .gris {
+  color: var(--texte-doux);
+}
+
+.petit {
+  font-size: 14px;
+}
+
+/* ---------- barre du haut ---------- */
+
+.navbar {
+  background: var(--encre);
+  color: white;
+}
+
+.navbar-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 60px;
+}
+
+.logo-lien {
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.liens {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navbar a {
+  color: #d7dde3;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover {
+  color: white;
+}
+
+.navbar a.active {
+  color: white;
+  border-bottom-color: var(--manila);
+}
+
+.navbar .btn-lien {
+  color: #d7dde3;
+  font-weight: 500;
+  font-size: 16px;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  align-self: center;
+}
+
+.navbar .btn-lien:hover {
+  color: white;
+}
+
+.footer {
+  text-align: center;
+  color: var(--texte-doux);
+  font-size: 14px;
+  padding: 24px;
+}
+
+/* ---------- boutons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--encre);
+  font-family: var(--corps);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.btn:hover {
+  background: rgba(29, 39, 51, 0.07);
+}
+
+.btn-principal {
+  background: var(--encre);
+  color: white;
+}
+
+.btn-principal:hover {
+  background: #2d3b4b;
+}
+
+.btn-danger {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.btn-lien {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--bleu);
+  cursor: pointer;
+  font-family: var(--corps);
+  font-size: 15px;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+/* ---------- messages ---------- */
+
+.alerte, .succes {
+  padding: 10px 14px;
+  border-left: 4px solid;
+  background: var(--papier);
+  margin: 12px 0;
+}
+
+.alerte {
+  border-color: var(--rouge);
+  color: #7d1f19;
+}
+
+.succes {
+  border-color: var(--bleu);
+  color: #26336f;
+}
+
+.erreur-champ {
+  color: var(--rouge);
+  font-size: 14px;
+}
+
+.vide {
+  padding: 28px;
+  border: 2px dashed var(--trait);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.vide p {
+  margin: 4px 0;
+}
+
+/* ---------- les tampons ---------- */
+
+.tampon {
+  display: inline-block;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 5px 9px 3px;
+  border: 3px double currentColor;
+  border-radius: 3px;
+  mix-blend-mode: multiply;
+}
+
+.tampon-perdu {
+  color: var(--rouge);
+}
+
+.tampon-trouve {
+  color: var(--bleu);
+}
+
+.tampon-resolu {
+  color: #4b5560;
+}
+
+.tampon-mini {
+  font-size: 14px;
+  padding: 3px 6px 2px;
+  border-width: 2px;
+}
+
+/* ---------- accueil ---------- */
+
+.hero {
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+.hero h1 {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 0.98;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #3a4654;
+  max-width: 60ch;
+  margin: 0 0 22px;
+}
+
+.recherche {
+  width: 100%;
+  font-size: 18px;
+  padding: 14px 16px;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  background: var(--papier);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  margin-bottom: 26px;
+  border-top: 2px solid var(--encre);
+}
+
+.segments {
+  display: inline-flex;
+  border: 2px solid var(--encre);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.segments button {
+  background: transparent;
+  border: none;
+  border-right: 2px solid var(--encre);
+  padding: 7px 16px;
+  font-family: var(--corps);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--encre);
+  cursor: pointer;
+}
+
+.segments button:last-child {
+  border-right: none;
+}
+
+.segments button.actif {
+  background: var(--encre);
+  color: white;
+}
+
+.compteur {
+  margin-left: auto;
+  color: var(--texte-doux);
+  font-size: 15px;
+}
+
+input, select, textarea {
+  padding: 9px 10px;
+  border: 1px solid #9aa5b0;
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--encre);
+  background: var(--papier);
+}
+
+/* ---------- etiquettes (cartes d'annonces) ---------- */
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 34px 26px;
+}
+
+.carte {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  /* l'ombre suit la forme decoupee de l'etiquette */
+  filter: drop-shadow(0 2px 1px rgba(29, 39, 51, 0.18)) drop-shadow(0 8px 12px rgba(29, 39, 51, 0.12));
+  transition: transform 0.15s ease;
+}
+
+/* les etiquettes sont accrochees un peu de travers */
+.carte:nth-child(3n + 1) { transform: rotate(-1.2deg); }
+.carte:nth-child(3n + 2) { transform: rotate(0.8deg); }
+.carte:nth-child(3n) { transform: rotate(-0.4deg); }
+
+.carte:hover,
+.carte:focus-visible {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.etiquette {
+  position: relative;
+  background: var(--manila);
+  /* coins du haut coupes comme une vraie etiquette */
+  clip-path: polygon(16% 0, 84% 0, 100% 10%, 100% 100%, 0 100%, 0 10%);
+  padding: 40px 14px 16px;
+  height: 100%;
+}
+
+.etiquette-grande {
+  clip-path: polygon(12% 0, 88% 0, 100% 7%, 100% 100%, 0 100%, 0 7%);
+  padding: 52px 22px 22px;
+  height: auto;
+}
+
+/* l'ombre est sur le parent, sinon le decoupage de l'etiquette la coupe */
+.etiquette-ombre {
+  filter: drop-shadow(0 2px 1px rgba(29, 39, 51, 0.18)) drop-shadow(0 10px 16px rgba(29, 39, 51, 0.14));
+}
+
+.etiquette-grande .numero {
+  right: 66px;
+  top: 16px;
+}
+
+/* l'oeillet avec son renfort */
+.etiquette::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--fond);
+  box-shadow: 0 0 0 4px var(--manila-fonce);
+}
+
+/* la ficelle */
+.etiquette::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: #7a6233;
+}
+
+.numero {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  font-family: var(--titre);
+  font-weight: 600;
+  font-size: 15px;
+  color: #6e5726;
+}
+
+.etiquette-photo {
+  height: 150px;
+  background: #f1e2bd;
+  border: 5px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9a8250;
+  font-family: var(--titre);
+  font-size: 17px;
+}
+
+.etiquette-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tampon-carte {
+  position: absolute;
+  top: 62px;
+  right: 10px;
+  transform: rotate(-11deg);
+  background: rgba(253, 253, 252, 0.35);
+}
+
+.tampon-resolu {
+  position: absolute;
+  top: 120px;
+  left: 14px;
+  transform: rotate(7deg);
+}
+
+.etiquette-corps h3 {
+  margin: 14px 0 4px;
+  font-size: 22px;
+}
+
+.etiquette-corps p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.etiquette-corps .discret {
+  color: #6e5726;
+  font-size: 14px;
+}
+
+.carte-resolue .etiquette-photo {
+  filter: grayscale(0.7);
+}
+
+/* ---------- detail d'une annonce ---------- */
+
+.retour {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.retour::before {
+  content: '\2190\00a0';
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.etiquette-grande .photos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.etiquette-grande .photos img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border: 6px solid white;
+  display: block;
+}
+
+.etiquette-grande .etiquette-photo {
+  height: 260px;
+}
+
+.etiquette-grande .tampon-carte {
+  top: 80px;
+  right: 16px;
+  font-size: 30px;
+}
+
+.etiquette-grande .tampon-resolu {
+  top: 170px;
+  font-size: 26px;
+}
+
+.fiche {
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  border-radius: 4px;
+  padding: 28px 30px;
+}
+
+.fiche h1 {
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 17px;
+  max-width: 62ch;
+  margin: 0 0 22px;
+}
+
+/* lignes avec pointilles, comme une fiche a remplir */
+.releve {
+  margin: 0 0 26px;
+}
+
+.releve div {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted #9aa5b0;
+}
+
+.releve dt {
+  color: var(--texte-doux);
+  min-width: 120px;
+}
+
+.releve dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* le ticket de contact avec son bord perfore */
+.ticket {
+  position: relative;
+  background: var(--manila);
+  padding: 16px 20px 16px 30px;
+  border-radius: 4px;
+}
+
+.ticket::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  background: radial-gradient(circle, var(--papier) 3px, transparent 3.5px) 0 0 / 8px 12px repeat-y;
+}
+
+.ticket h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.ticket ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket li {
+  padding: 3px 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.ticket li span {
+  display: inline-block;
+  min-width: 100px;
+  font-weight: 400;
+  color: #6e5726;
+}
+
+.bloc {
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  border-radius: 4px;
+  padding: 22px 26px;
+  margin-top: 20px;
+}
+
+/* correspondances avec une jauge de score */
+.correspondances {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.correspondances li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e8eb;
+}
+
+.correspondances li:last-child {
+  border-bottom: none;
+}
+
+.correspondances a {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.correspondances p {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+
+.score b {
+  font-family: var(--titre);
+  font-size: 26px;
+}
+
+.jauge {
+  display: block;
+  height: 6px;
+  background: #e4e8eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.jauge span {
+  display: block;
+  height: 100%;
+  background: var(--bleu);
+}
+
+/* ---------- formulaires ---------- */
+
+.formulaire {
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  border-radius: 4px;
+  padding: 26px 30px;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulaire.large {
+  max-width: 720px;
+}
+
+.formulaire label {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.formulaire input, .formulaire select, .formulaire textarea {
+  width: 100%;
+}
+
+.formulaire h3 {
+  margin-bottom: 0;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.deux-colonnes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* choix perdu / trouve en deux grandes cases */
+.choix-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 6px 0 8px;
+}
+
+.formulaire .choix {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 2px solid var(--trait);
+  border-radius: 4px;
+  cursor: pointer;
+  background: white;
+}
+
+.choix input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.choix b {
+  font-family: var(--titre);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.choix span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+
+.choix:has(input:focus-visible) {
+  outline: 3px solid var(--bleu);
+  outline-offset: 2px;
+}
+
+.formulaire .choix-perdu {
+  border-color: var(--rouge);
+  background: #fbefee;
+  color: var(--rouge);
+}
+
+.formulaire .choix-trouve {
+  border-color: var(--bleu);
+  background: #eef0fa;
+  color: var(--bleu);
+}
+
+.ligne-contact {
+  display: flex;
+  gap: 8px;
+}
+
+.formulaire .ligne-contact select {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.photos-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.miniature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.miniature img {
+  width: 104px;
+  height: 84px;
+  object-fit: cover;
+  border: 4px solid white;
+  outline: 1px solid var(--trait);
+}
+
+/* ---------- tableaux ---------- */
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--papier);
+  margin: 12px 0;
+  border: 1px solid var(--trait);
+}
+
+.tableau th, .tableau td {
+  border-bottom: 1px solid #e4e8eb;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.tableau th {
+  font-weight: 600;
+  color: var(--texte-doux);
+  border-bottom: 2px solid var(--encre);
+}
+
+.titre-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+/* ---------- admin ---------- */
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--encre);
+  margin-bottom: 20px;
+}
+
+.onglets button {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: var(--corps);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+.onglets button.actif {
+  background: var(--encre);
+  color: white;
+  border-radius: 4px 4px 0 0;
+}
+
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.chiffre {
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  border-radius: 4px;
+  padding: 14px 18px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chiffre b {
+  font-family: var(--titre);
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.chiffre span {
+  color: var(--texte-doux);
+  font-size: 14px;
+}
+
+/* ---------- petit ecran ---------- */
+
+@media (max-width: 760px) {
+  h1, .hero h1 { font-size: 40px; }
+  .fiche h1 { font-size: 34px; }
+  .detail, .deux-colonnes, .choix-type {
+    grid-template-columns: 1fr;
+  }
+  .navbar-contenu {
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 10px 22px;
+  }
+  .compteur { margin-left: 0; }
+  .correspondances li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte { transition: none; }
+}
